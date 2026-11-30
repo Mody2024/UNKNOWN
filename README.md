@@ -19,9 +19,11 @@ a telephone that knows your name, and a door that only opens for one word.
 
 ## Play it
 
-The game is a static site. Open the published link and it runs from the browser;
-install it from the browser menu ("Install app" / "Add to Home Screen") and it
-keeps working with the network switched off.
+**Live link:** <https://work-1-nkbczysaqexelfkc.prod-runtime.all-hands.dev/>
+
+The game is a static site. Open the link and it runs from the browser; install it
+from the browser menu ("Install app" / "Add to Home Screen") and it keeps
+working with the network switched off.
 
 If the "Install" button is visible on the title screen, use it — it asks the
 browser to install the game with its own icon and offline cache.
@@ -86,10 +88,20 @@ and then plays offline, and checks the portrait touch layout.
 ### Deploying
 
 `npm run build` produces a self-contained `dist/`. Upload it to any static host
-over HTTPS. The build uses relative paths (`base: './'`), so a subdirectory
-works, and the service worker is scoped to the folder it is served from.
+over HTTPS (Netlify, Cloudflare Pages, S3, GitHub Pages, a folder on your own
+server). The build uses relative paths (`base: './'`), so a subdirectory works,
+and the service worker is scoped to the folder it is served from.
 
-A GitHub Pages workflow is included in `.github/workflows/deploy.yml`.
+This repository ships two deployment paths:
+
+1. **Ready-made static branch.** `gh-pages` contains the built site and a
+   `.nojekyll` file. In *Settings → Pages*, choose **Deploy from a branch** and
+   select `gh-pages` / `/ (root)`.
+2. **GitHub Actions.** In *Settings → Pages*, set **Source: GitHub Actions**,
+   then run the *Deploy to GitHub Pages* workflow from the Actions tab.
+
+`ci.yml` runs the unit suite and a production build on every push and keeps the
+build as an artifact.
 
 ---
 

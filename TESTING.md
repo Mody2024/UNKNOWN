@@ -73,6 +73,15 @@ browser context offline and reload.
   evidence is collected (`navigator.onLine === false`, evidence count > 0).
 - No network requests are made during gameplay.
 
+## 4b. Public HTTPS deployment
+
+`PUBLIC_URL=https://work-1-nkbczysaqexelfkc.prod-runtime.all-hands.dev/ npx playwright test tests/e2e/public-url.spec.mjs`
+
+Loads the published link over HTTPS, waits for the service worker to control the
+page, asserts at least eight precached entries, then switches the browser context
+offline, reloads, starts a solo chapter, inspects the bookshelf and confirms
+evidence is collected with zero console or page errors. Passed.
+
 ## 5. Layout, input and accessibility
 
 - Desktop: hotspots, close-ups, keypad, dials, drag-free photo assembly and

@@ -112,6 +112,7 @@ export default defineConfig({
       },
     },
   },
-  server: { host: '0.0.0.0', port: 12000, strictPort: true },
-  preview: { host: '0.0.0.0', port: 12000, strictPort: true },
+  // The runtime exposes these hosts as the public HTTPS entry point.
+  server: { host: '0.0.0.0', port: 12000, strictPort: true, allowedHosts: ['.prod-runtime.all-hands.dev', 'localhost', '127.0.0.1'] },
+  preview: { host: '0.0.0.0', port: 12000, strictPort: true, allowedHosts: ['.prod-runtime.all-hands.dev', 'localhost', '127.0.0.1'] },
 });
