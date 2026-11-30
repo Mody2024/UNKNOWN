@@ -10,7 +10,7 @@ drives the real UI in a real browser.
 
 ```
 npm test        →  10 unit tests, 0 failures, plus the configuration validator
-npm run test:e2e →  9 Playwright tests, 0 failures (≈5 min)
+npm run test:e2e →  10 Playwright tests passed, 1 skipped (needs PUBLIC_URL), 0 failures (≈5 min)
 ```
 
 ---
@@ -75,7 +75,11 @@ browser context offline and reload.
 
 ## 4b. Public HTTPS deployment
 
-`PUBLIC_URL=https://work-1-nkbczysaqexelfkc.prod-runtime.all-hands.dev/ npx playwright test tests/e2e/public-url.spec.mjs`
+`PUBLIC_URL=https://mody2024.github.io/UNKNOWN/ npx playwright test tests/e2e/public-url.spec.mjs`
+
+Result: **pass**. The GitHub Pages link (project site, served from a
+subdirectory) installs its service worker, precaches eight files, and replays a
+chapter with the browser offline.
 
 Loads the published link over HTTPS, waits for the service worker to control the
 page, asserts at least eight precached entries, then switches the browser context
@@ -86,6 +90,9 @@ evidence is collected with zero console or page errors. Passed.
 
 - Desktop: hotspots, close-ups, keypad, dials, drag-free photo assembly and
   keyboard navigation (`Tab`, `Enter`, `Esc`).
+- Subdirectory hosting: an in-process static server serves `dist/` under
+  `/UNKNOWN/`; the worker installs with the correct scope, and the chapter still
+  plays offline (`tests/e2e/subpath.spec.mjs`).
 - Phone portrait: layout has no horizontal overflow (`scrollWidth === innerWidth`),
   touch targets open close-ups, the dock stays reachable.
 - Settings verified interactively: all eight toggles persist (captions, reduced
@@ -111,6 +118,7 @@ evidence is collected with zero console or page errors. Passed.
 | Close-ups, captions and windows stacked incorrectly | conflicting z-index values | layering reset (stage < close-up < captions) |
 | Keypad CSS was malformed and buttons collapsed | broken block in the stylesheet | rebuilt the keypad grid |
 | Empty black band around the room on portrait phones | 16:9 scene inside a tall viewport | stage backdrop that continues the room palette |
+| Offline install failed on project pages (`/UNKNOWN/`) | precache list used root-absolute paths (`/assets/...`) that 404 under a subdirectory | precache entries are stored relative and resolved against `self.location` at install time |
 
 ## 7. Known limitations
 

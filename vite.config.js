@@ -20,10 +20,16 @@ function offlinePlugin() {
       };
       walk(dist);
       const precache = files.filter((f) => !f.endsWith('.map'));
+      const precacheRel = precache.map((f) => f.replace(/^\//, ''));
       const swTemplate = `/* UNKNOWN service worker - generated build __VERSION__ */
 const VERSION = '__VERSION__';
 const CACHE = 'unknown-' + VERSION;
-const PRECACHE = ${JSON.stringify(precache, null, 0)};
+// Resolved against the worker's own location so the build also installs when
+// it is served from a subdirectory (project pages, /game/, a CDN folder).
+const BASE = new URL('./', self.location.href).href;
+const ASSETS = ${JSON.stringify(precacheRel, null, 0)};
+const PRECACHE = ASSETS.map((u) => new URL(u, BASE).href);
+const INDEX = new URL('index.html', BASE).href;
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
@@ -57,7 +63,9 @@ self.addEventListener('fetch', (event) => {
   if (req.mode === 'navigate') {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE);
-      return (await cache.match('./index.html', { ignoreVary: true })) || (await cache.match('/index.html', { ignoreVary: true })) || fetch(req);
+      const shell = (await cache.match(INDEX, { ignoreVary: true })) || (await cache.match(BASE, { ignoreVary: true }));
+      if (shell) return shell;
+      try { return await fetch(req); } catch (err) { return new Response('Offline', { status: 503, statusText: 'Offline' }); }
     })());
     return;
   }

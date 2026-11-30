@@ -19,7 +19,10 @@ a telephone that knows your name, and a door that only opens for one word.
 
 ## Play it
 
-**Live link:** <https://work-1-nkbczysaqexelfkc.prod-runtime.all-hands.dev/>
+**Live link:** <https://mody2024.github.io/UNKNOWN/>
+
+(During development the same build is also served from
+`https://work-1-nkbczysaqexelfkc.prod-runtime.all-hands.dev/`.)
 
 The game is a static site. Open the link and it runs from the browser; install it
 from the browser menu ("Install app" / "Add to Home Screen") and it keeps
