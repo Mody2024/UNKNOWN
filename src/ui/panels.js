@@ -12,7 +12,9 @@ const skillTag = (skill) => {
 export function openJournal(store, state, opts = {}) {
   const tabs = h('div', { class: 'tabs', role: 'tablist' });
   const bodyWrap = h('div', {});
-  let current = opts.tab || 'evidence';
+  const ghostCount = state.journal.filter((j) => j.kind === 'ghost').length;
+  const unreadGhost = ghostCount > (state.fourthWall.ghostSeen || 0);
+  let current = opts.tab || (unreadGhost ? 'notes' : 'evidence');
 
   const render = () => {
     [...tabs.children].forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === current ? 'true' : 'false'));
@@ -33,6 +35,10 @@ export function openJournal(store, state, opts = {}) {
         bodyWrap.appendChild(grid);
       }
     } else if (current === 'notes') {
+      if (ghostCount) {
+        state.fourthWall.ghostSeen = ghostCount;
+        store.commit('ghost-seen');
+      }
       const ghosts = state.journal.filter((j) => j.kind === 'ghost');
       if (!ghosts.length) {
         bodyWrap.appendChild(h('div', { class: 'empty-state' }, 'Your own notes. There are none yet, which the journal seems pleased about.'));
