@@ -1,0 +1,21 @@
+{
+  "name": "unknown-room-1",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "UNKNOWN - Chapter 01: Somebody Is Still Here. A cooperative mystery PWA.",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 12000",
+    "build": "node scripts/gen-icons.mjs && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 12000",
+    "validate": "node scripts/validate.mjs",
+    "test": "node scripts/validate.mjs && node --test tests/unit/*.test.mjs",
+    "e2e": "playwright test",
+    "test:e2e": "playwright test",
+    "test:all": "npm test && npm run build && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "vite": "^5.4.21"
+  }
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5" />
+<title>UNKNOWN — Chapter 01: Somebody Is Still Here</title>
+<meta name="description" content="UNKNOWN is a cooperative mystery game for one to four players. Each player has their own copy, their own clues, and their own half of the truth. Chapter 01: Somebody Is Still Here." />
+<meta name="theme-color" content="#0a0d0e" />
+<meta name="color-scheme" content="dark" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="UNKNOWN" />
+<meta name="format-detection" content="telephone=no" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="apple-touch-icon" href="./icons/icon-192.png" />
+<link rel="icon" type="image/png" href="./icons/icon-192.png" />
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #080b0c; color: #e9e0cd; overflow: hidden; }
+  body { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; -webkit-font-smoothing: antialiased; }
+  #boot { position: fixed; inset: 0; display: grid; place-items: center; background: radial-gradient(120% 90% at 50% 40%, #131a19 0%, #080b0c 70%); z-index: 50; transition: opacity .5s ease; }
+  #boot .bwrap { width: min(86vw, 420px); text-align: center; }
+  #boot h1 { font-size: clamp(30px, 9vw, 44px); letter-spacing: .34em; margin: 0 0 6px .34em; font-weight: 400; color: #e9e0cd; }
+  #boot p { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: #8f9994; margin: 0 0 26px; }
+  #boot .bar { height: 1px; background: rgba(233,224,205,.16); overflow: hidden; }
+  #boot .bar i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #a3452f, #d7a05c); transition: width .4s ease; }
+  #boot .hint { margin-top: 14px; font-family: ui-monospace, Menlo, monospace; font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase; color: #5c6561; }
+  #boot.gone { opacity: 0; pointer-events: none; }
+  noscript { display: block; padding: 40px; font-family: Georgia, serif; }
+</style>
+</head>
+<body>
+<div id="boot">
+  <div class="bwrap">
+    <h1>UNKNOWN</h1>
+    <p>Chapter 01 · Somebody Is Still Here</p>
+    <div class="bar"><i id="bootbar"></i></div>
+    <div class="hint" id="boothint">Preparing the room</div>
+  </div>
+</div>
+<div id="app"></div>
+<noscript>UNKNOWN requires JavaScript. The game runs entirely on your device.</noscript>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
