@@ -219,6 +219,17 @@ export function openPause(store, state, handlers = {}) {
           },
         }, 'Return to title')
       ),
+      h('div', { class: 'mt-16' },
+        h('div', { class: 'tiny muted mb-8' }, 'Chapter markers'),
+        h('div', { class: 'stack gap-4' }, ...Object.entries(PUZZLES).map(([id, p]) => {
+          const at = (state.markers || {})[id];
+          const elapsed = at && state.chapterStartedAt ? fmtTime(Math.max(0, at - state.chapterStartedAt)) : '—';
+          return h('div', { class: 'row spread tiny' },
+            h('span', { class: at ? 'muted' : 'dim' }, p.title || id),
+            h('span', { class: 'mono' }, elapsed)
+          );
+        }))
+      ),
       h('p', { class: 'tiny muted mt-16' }, 'Progress saves automatically after every discovery.')
     ),
     actions: [],

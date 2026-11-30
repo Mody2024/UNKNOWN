@@ -89,6 +89,7 @@ export class GameScreen {
     this.tuned = 0;
     this.destroyed = false;
     this.ringTimer = null;
+    if (!this.state.chapterStartedAt) this.state.chapterStartedAt = Date.now();
     this.build();
   }
 
@@ -946,8 +947,14 @@ export class GameScreen {
   }
 
   /* ------------------------------------------------------------ solving */
+  markStage(id) {
+    if (!this.state.markers) this.state.markers = {};
+    if (!this.state.markers[id]) this.state.markers[id] = Date.now();
+  }
+
   async solvePuzzle(id) {
     puzzleState(this.state, id).solved = true;
+    this.markStage(id);
     audio.success();
     this.store.commit('solved-' + id);
     if (id === 'drawer') {
@@ -1028,6 +1035,7 @@ export class GameScreen {
     if (f.finaleStarted) return;
     f.finaleStarted = true;
     puzzleState(this.state, 'door').solved = true;
+    this.markStage('door');
     f.doorOpen = true;
     f.doorName = 'E L I A S';
     f.plate = 'ELIAS';

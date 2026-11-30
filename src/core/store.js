@@ -46,6 +46,8 @@ export const defaultState = (config = {}) => ({
   fourthWall: { glitches: 0, ghost: 0, phoneAddressed: false, tvMenu: false, chairSeen: false },
   stats: { startedAt: Date.now(), playMs: 0, hintsUsed: 0, wrong: 0, inspected: 0 },
   endings: [],
+  markers: {},
+  chapterStartedAt: 0,
   position: 'room',
   seed: Math.floor(Math.random() * 1e9),
 });
